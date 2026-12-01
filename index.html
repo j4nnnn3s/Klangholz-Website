@@ -21,7 +21,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500&amp;family=Newsreader:ital,wght@0,300;0,400;1,300;1,400&amp;display=swap">
-  <link rel="preload" as="image" href="img/hero-800.webp" imagesrcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" imagesizes="100vw" type="image/webp">
   <link rel="stylesheet" href="styles.css">
   <script>document.documentElement.classList.add("js");</script>
 </head>
@@ -31,20 +30,6 @@
 
   <main id="inhalt">
     <header class="hero">
-      <div class="frame frame--3-2 hero__frame" data-tilt>
-        <picture>
-          <source type="image/webp" srcset="img/hero-800.webp 800w, img/hero-1600.webp 1600w" sizes="100vw">
-          <img
-            src="img/hero-1600.jpg"
-            srcset="img/hero-800.jpg 800w, img/hero-1600.jpg 1600w"
-            sizes="100vw"
-            width="1600"
-            height="1067"
-            alt="Dreiviertelansicht des Klangholz KH-01: Gehäuse aus heller Buche, zwei Lautsprecheröffnungen vorn, fünf Aluminiumtasten auf der Oberseite."
-            fetchpriority="high">
-        </picture>
-        <p class="hero__live" aria-hidden="true"><span></span> Live · 1/1</p>
-      </div>
       <div class="wrap hero__copy" data-reveal>
         <p class="label">Modell KH-01 · Einzelstück 1/1</p>
         <h1 data-letters>Klangholz</h1>
@@ -251,11 +236,41 @@
             <figcaption>Draufsicht</figcaption>
           </figure>
           <ol class="legend">
-            <li><span class="legend__n">1</span> Ein/Aus</li>
-            <li><span class="legend__n">2</span> Bluetooth</li>
-            <li><span class="legend__n">3</span> Leiser</li>
-            <li><span class="legend__n">4</span> Lauter</li>
-            <li><span class="legend__n">5</span> Social Mode (bis zu drei Geräte)</li>
+            <li>
+              <span class="legend__n">1</span>
+              <span class="legend__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 3v6"/><path d="M7.5 6.2a7 7 0 1 0 9 0"/></svg>
+              </span>
+              <span>Ein/Aus</span>
+            </li>
+            <li>
+              <span class="legend__n">2</span>
+              <span class="legend__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6.5 6.5 17.5 17.5 12 23V1l5.5 5.5L6.5 17.5"/></svg>
+              </span>
+              <span>Bluetooth</span>
+            </li>
+            <li>
+              <span class="legend__n">3</span>
+              <span class="legend__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 10h3l4-3.5v11L7 14H4z"/><path d="M14.5 10.5a2.6 2.6 0 0 1 0 3"/></svg>
+              </span>
+              <span>Leiser</span>
+            </li>
+            <li>
+              <span class="legend__n">4</span>
+              <span class="legend__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3.5 10h2.8l3.7-3.5v11L6.3 14H3.5z"/><path d="M13.5 9.2a4 4 0 0 1 0 5.6"/><path d="M16 6.8a7 7 0 0 1 0 10.4"/></svg>
+              </span>
+              <span>Lauter</span>
+            </li>
+            <li>
+              <span class="legend__n">5</span>
+              <span class="legend__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="4.5" height="10"/><rect x="9.75" y="5" width="4.5" height="14"/><rect x="16.5" y="7" width="4.5" height="10"/><path d="M7.5 12h2.25M14.25 12h2.25"/></svg>
+              </span>
+              <span>Social Mode (bis zu drei Geräte)</span>
+            </li>
           </ol>
         </div>
         <p class="aside">Die Telefontaste des Originals wurde ersatzlos gestrichen. Klangholz telefoniert nicht. Klangholz spielt Musik.</p>
@@ -287,19 +302,6 @@
             <tr><th scope="row">Abstellfläche</th><td>1 Tasse</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="chapter download" aria-label="Unterlagen" data-reveal>
-      <div class="wrap">
-        <a class="button" href="/klangholz-anleitung.pdf">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 4v10"/>
-            <path d="M8 10l4 4 4-4"/>
-            <path d="M5 19h14"/>
-          </svg>
-          Bedienungsanleitung (PDF)
-        </a>
       </div>
     </section>
   </main>

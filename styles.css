@@ -210,38 +210,6 @@ a {
 .frame--1-1 { aspect-ratio: 1 / 1; }
 .frame--tee { aspect-ratio: 4 / 5; }
 
-.hero__frame {
-  width: 100%;
-}
-
-.hero__live {
-  position: absolute;
-  left: 1rem;
-  bottom: 1rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0;
-  padding: 0.4rem 0.65rem;
-  background: rgba(245, 241, 234, 0.88);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  line-height: 1;
-  backdrop-filter: blur(6px);
-}
-
-.hero__live span {
-  width: 0.45rem;
-  height: 0.45rem;
-  border-radius: 50%;
-  background: var(--wood-accent);
-}
-
 .hero__copy {
   padding: 2.5rem 0 0.5rem;
 }
@@ -487,11 +455,28 @@ a {
 
 .legend li {
   display: grid;
-  grid-template-columns: 2.25rem 1fr;
-  gap: 0.35rem;
-  align-items: baseline;
+  grid-template-columns: 1.75rem 1.5rem 1fr;
+  gap: 0.45rem;
+  align-items: center;
   padding: 0.8rem 0;
   border-bottom: 1px solid var(--line-soft);
+}
+
+.legend__icon {
+  width: 22px;
+  height: 22px;
+  color: var(--wood-accent);
+}
+
+.legend__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .aside {
@@ -528,46 +513,6 @@ a {
 
 .specs td {
   font-variant-numeric: tabular-nums;
-}
-
-.download {
-  padding-top: 0;
-}
-
-.button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
-  min-height: 48px;
-  padding: 0.75rem 1.15rem;
-  border: 1px solid var(--ink);
-  background: transparent;
-  color: var(--ink);
-  text-decoration: none;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 0.98rem;
-  line-height: 1.2;
-}
-
-.button svg {
-  width: 18px;
-  height: 18px;
-  flex: 0 0 auto;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.button:hover {
-  background: var(--wood);
-}
-
-.button:active {
-  background: var(--ink);
-  color: var(--paper);
 }
 
 .site-footer {
@@ -791,25 +736,9 @@ dialog :focus-visible {
   }
 }
 
-@media (min-width: 1000px) {
-  .hero__frame {
-    aspect-ratio: auto;
-    height: min(78vh, 720px);
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .progress__bar {
     transition: width 80ms linear;
-  }
-
-  .hero__frame img {
-    transform-origin: center;
-    animation: hero-drift 18s ease-in-out infinite alternate;
-  }
-
-  .hero__live span {
-    animation: blink 1.6s ease-in-out infinite;
   }
 
   .ticker__track {
@@ -830,7 +759,6 @@ dialog :focus-visible {
     .facts li,
     .gallery__item,
     .legend li,
-    .button,
     .serial,
     .guarantee
   ) {
@@ -848,7 +776,6 @@ dialog :focus-visible {
     .facts li,
     .gallery__item,
     .legend li,
-    .button,
     .serial,
     .guarantee
   ) {
@@ -1008,38 +935,6 @@ dialog :focus-visible {
     transform: scale(1.06);
   }
 
-  .button {
-    position: relative;
-    overflow: hidden;
-    transition:
-      background-color 0.3s var(--ease),
-      color 0.3s var(--ease),
-      border-color 0.3s var(--ease);
-  }
-
-  .button::after {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 -40%;
-    width: 40%;
-    background: linear-gradient(90deg, transparent, rgba(234, 220, 198, 0.55), transparent);
-    transform: skewX(-18deg);
-    opacity: 0;
-  }
-
-  .button:hover::after {
-    animation: sheen 0.7s ease;
-  }
-
-  .button svg {
-    transition: transform 0.35s var(--ease);
-  }
-
-  .button:hover svg {
-    transform: translateY(3px);
-    animation: bounce 0.7s var(--ease);
-  }
-
   .steam-art .wisp {
     stroke-dasharray: 48;
     stroke-dashoffset: 48;
@@ -1074,16 +969,6 @@ dialog :focus-visible {
     background: rgba(234, 220, 198, 0.28);
     padding-left: 0.35rem;
   }
-}
-
-@keyframes hero-drift {
-  from { transform: scale(1) translate3d(0, 0, 0); }
-  to { transform: scale(1.06) translate3d(0, -1.2%, 0); }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.85); }
 }
 
 @keyframes marquee {
@@ -1139,15 +1024,4 @@ dialog :focus-visible {
   100% { opacity: 0; stroke-dashoffset: 0; transform: translateY(-18px); }
 }
 
-@keyframes sheen {
-  from { left: -40%; opacity: 0; }
-  20% { opacity: 1; }
-  to { left: 120%; opacity: 0; }
-}
-
-@keyframes bounce {
-  0%, 100% { transform: translateY(0); }
-  40% { transform: translateY(4px); }
-  70% { transform: translateY(1px); }
-}
 
